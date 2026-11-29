@@ -1,0 +1,5 @@
+plant_id,plant_name,region,plant_type,rated_tph,loadout_lanes,sand_storage,crew_size,plant_label,target_tph,target_uptime_pct,target_fuel_m3_t,target_cost_t,target_qc_pass_pct,target_wait_min,standby_rate_cad_h
+P01,North Yard,North,Drum,300,2,Open stockpile,9,P01 North Yard,246.0,95.0,7.0,68.0,95.0,10.0,110.0
+P02,Eastside,East,Batch,240,2,Covered,10,P02 Eastside,197.0,95.0,7.4,68.0,95.0,10.0,110.0
+P03,River Road,Central,Drum,350,3,Covered,9,P03 River Road,287.0,95.0,7.0,68.0,95.0,10.0,110.0
+P04,Westgate,West,Drum,280,1,Covered,9,P04 Westgate,230.0,95.0,7.0,68.0,95.0,10.0,110.0

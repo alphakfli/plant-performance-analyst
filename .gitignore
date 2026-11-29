@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+output/
+
+# Private word list for scripts/check_sensitive.py
+.sensitive-words
+
+# Step-by-step user guides are never committed (see CONTRIBUTING.md)
+docs/user-guide.md
+docs/*Step_by_Step_Guide*.pdf
+docs/*user-guide*.pdf
+
+# Handoff notes and local working files
+*_handoff.md
+
+# Power BI Desktop local files
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf

@@ -1,0 +1,134 @@
+table fact_quality
+	lineageTag: b4c4fd44-a106-5dfc-b226-35ac0a12c3a7
+
+	measure 'QC Tests' = COUNTROWS(fact_quality)
+		formatString: #,0
+		displayFolder: Quality
+		lineageTag: 1782ef85-3279-55ed-83c1-301de7ad8a1b
+
+	measure 'QC Pass Rate' = DIVIDE(SUM(fact_quality[passed]), [QC Tests])
+		formatString: 0.0%
+		displayFolder: Quality
+		lineageTag: c0614302-1079-53bc-8b0a-0165e6239c3f
+
+	measure 'Target QC Pass' = AVERAGE(dim_plant[target_qc_pass_pct]) / 100
+		formatString: 0.0%
+		displayFolder: Targets
+		lineageTag: f0491c7f-1eec-55dd-a0f6-21799c4b44b1
+
+	measure 'Avg Binder Deviation' = AVERAGE(fact_quality[binder_dev])
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Quality
+		lineageTag: 59d4d887-a2f6-5d1e-9e57-88a984aaff8d
+
+	measure 'Avg Binder %' = AVERAGE(fact_quality[binder_content_pct])
+		formatString: 0.00
+		displayFolder: Quality
+		lineageTag: 52a8adc6-89ee-53bc-af7d-6bec7c0f50b1
+
+	measure 'Avg Air Voids %' = AVERAGE(fact_quality[air_voids_pct])
+		formatString: 0.00
+		displayFolder: Quality
+		lineageTag: a9f7ecad-8527-58dd-b03f-cf6e5480858e
+
+	measure 'Binder Out of Spec %' = 1 - DIVIDE(SUM(fact_quality[binder_ok]), [QC Tests])
+		formatString: 0.0%
+		displayFolder: Quality
+		lineageTag: c317a4bf-603c-5775-85e3-8c89d304641d
+
+	column test_id
+		dataType: string
+		lineageTag: ef50f6e7-847d-5428-9989-d7496dfa389c
+		summarizeBy: none
+		sourceColumn: test_id
+
+	column plant_id
+		dataType: string
+		lineageTag: d0ff21df-da32-5c5b-bfd9-db0f687b534c
+		summarizeBy: none
+		sourceColumn: plant_id
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 4d234c83-44e3-557b-9a65-6f3d60b2de2d
+		summarizeBy: none
+		sourceColumn: date
+
+	column mix_id
+		dataType: string
+		lineageTag: 16b8fec7-9eec-591a-be57-a16b7dcd5428
+		summarizeBy: none
+		sourceColumn: mix_id
+
+	column binder_content_pct
+		dataType: double
+		lineageTag: 832b9956-5e51-59c1-864f-1cf2726f2c72
+		summarizeBy: none
+		sourceColumn: binder_content_pct
+
+	column binder_dev
+		dataType: double
+		lineageTag: 98fe42c9-fd00-53ec-a5a9-c777aff14016
+		summarizeBy: sum
+		sourceColumn: binder_dev
+
+	column air_voids_pct
+		dataType: double
+		lineageTag: 27e35d24-ac22-5f6c-a19e-ad1f2003578c
+		summarizeBy: none
+		sourceColumn: air_voids_pct
+
+	column passing_4_75_pct
+		dataType: double
+		lineageTag: 677e3fe9-3630-5ddf-9f07-f18775527b0c
+		summarizeBy: none
+		sourceColumn: passing_4_75_pct
+
+	column passing_0_075_pct
+		dataType: double
+		lineageTag: 5a0bf4cc-ba74-593f-b7c3-1d13450a03de
+		summarizeBy: none
+		sourceColumn: passing_0_075_pct
+
+	column passed
+		dataType: int64
+		lineageTag: 34f44ded-0e40-5c12-8dd1-dcb801f41a09
+		summarizeBy: sum
+		sourceColumn: passed
+
+	column binder_ok
+		dataType: int64
+		lineageTag: ed9fadee-7f56-57f6-885e-44e854f39350
+		summarizeBy: sum
+		sourceColumn: binder_ok
+
+	column voids_ok
+		dataType: int64
+		lineageTag: 3b552492-ed20-5b57-9d97-f4fcd4c71af5
+		summarizeBy: sum
+		sourceColumn: voids_ok
+
+	column p475_ok
+		dataType: int64
+		lineageTag: 1e1f62a6-9558-5696-add8-32028f342b2f
+		summarizeBy: sum
+		sourceColumn: p475_ok
+
+	column p0075_ok
+		dataType: int64
+		lineageTag: 4a6d5dff-4f31-5ff9-a5f2-ee0d51fce326
+		summarizeBy: sum
+		sourceColumn: p0075_ok
+
+	partition fact_quality = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fact_quality.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"test_id", type text}, {"plant_id", type text}, {"date", type date}, {"mix_id", type text}, {"binder_content_pct", type number}, {"binder_dev", type number}, {"air_voids_pct", type number}, {"passing_4_75_pct", type number}, {"passing_0_075_pct", type number}, {"passed", Int64.Type}, {"binder_ok", Int64.Type}, {"voids_ok", Int64.Type}, {"p475_ok", Int64.Type}, {"p0075_ok", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,99 @@
+table fact_loadout
+	lineageTag: 90acbfbf-8276-5dad-9acb-e3ee388b78cf
+
+	measure Loads = COUNTROWS(fact_loadout)
+		formatString: #,0
+		displayFolder: Load-out
+		lineageTag: 5fff489f-e8d5-5816-b7d7-20606974823e
+
+	measure 'Avg Truck Wait min' = AVERAGE(fact_loadout[wait_min])
+		formatString: 0.0
+		displayFolder: Load-out
+		lineageTag: 6c241561-3508-53db-aa2b-1a66361d27a7
+
+	measure 'Loads Waiting Over 20 min %' = DIVIDE(CALCULATE(COUNTROWS(fact_loadout), fact_loadout[wait_min] > 20), [Loads])
+		formatString: 0%
+		displayFolder: Load-out
+		lineageTag: eedb6520-c215-5032-9032-6d2c647cfd79
+
+	measure 'Truck Hours Over Target' = SUMX(fact_loadout, MAX(0, fact_loadout[wait_min] - RELATED(dim_plant[target_wait_min]))) / 60
+		formatString: #,0
+		displayFolder: Load-out
+		lineageTag: 49809a77-7c6b-5c22-9945-fb9abeb35fac
+
+	measure 'Standby Cost CAD' = SUMX(fact_loadout, MAX(0, fact_loadout[wait_min] - RELATED(dim_plant[target_wait_min])) / 60 * RELATED(dim_plant[standby_rate_cad_h]))
+		formatString: #,0
+		displayFolder: Load-out
+		lineageTag: ba6f0920-ddb9-5839-a5d7-257e948df40b
+
+	measure 'Target Wait min' = AVERAGE(dim_plant[target_wait_min])
+		formatString: 0
+		displayFolder: Targets
+		lineageTag: f13bc14c-9719-5545-9b91-c08a281436a0
+
+	column ticket_id
+		dataType: string
+		lineageTag: 62c16fd2-e158-5426-b434-aa06bd2f2fd9
+		summarizeBy: none
+		sourceColumn: ticket_id
+
+	column plant_id
+		dataType: string
+		lineageTag: 6674d963-dc7f-585c-ad7c-0437ec83736d
+		summarizeBy: none
+		sourceColumn: plant_id
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f1542106-eba6-5e60-b622-7d9d43f97e43
+		summarizeBy: none
+		sourceColumn: date
+
+	column hauler_id
+		dataType: string
+		lineageTag: 145108c8-b53c-5a66-a07a-368f6b80726f
+		summarizeBy: none
+		sourceColumn: hauler_id
+
+	column mix_id
+		dataType: string
+		lineageTag: bc90a39a-9544-575c-92a9-2a9799f0f69d
+		summarizeBy: none
+		sourceColumn: mix_id
+
+	column tonnes
+		dataType: double
+		lineageTag: aeb3bffc-19dc-504d-ba1f-bc5606ed59b5
+		summarizeBy: sum
+		sourceColumn: tonnes
+
+	column arrival_hour
+		dataType: int64
+		lineageTag: 65a0ebd3-b7d0-5228-8036-9c4e02c60adb
+		summarizeBy: none
+		sourceColumn: arrival_hour
+
+	column wait_min
+		dataType: double
+		lineageTag: d2bc244d-0b5c-5c0e-905d-fb3566c003c8
+		summarizeBy: sum
+		sourceColumn: wait_min
+
+	column load_min
+		dataType: double
+		lineageTag: 1a888ae4-4ff8-5940-8dc2-071913f358a2
+		summarizeBy: sum
+		sourceColumn: load_min
+
+	partition fact_loadout = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fact_loadout.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"ticket_id", type text}, {"plant_id", type text}, {"date", type date}, {"hauler_id", type text}, {"mix_id", type text}, {"tonnes", type number}, {"arrival_hour", Int64.Type}, {"wait_min", type number}, {"load_min", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

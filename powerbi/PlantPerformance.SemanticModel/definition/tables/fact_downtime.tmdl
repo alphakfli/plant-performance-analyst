@@ -1,0 +1,126 @@
+table fact_downtime
+	lineageTag: 53b04fd2-cd7e-5473-833b-f0045c05f5ae
+
+	measure 'Downtime Minutes' = SUM(fact_downtime[minutes])
+		formatString: #,0
+		displayFolder: Downtime
+		lineageTag: f970e06c-b09a-5c20-91d2-0a18179dc155
+
+	measure 'Downtime Hours' = [Downtime Minutes] / 60
+		formatString: #,0.0
+		displayFolder: Downtime
+		lineageTag: 1965fb8c-40ba-578c-a490-ac4e60a22a4e
+
+	measure 'Equipment Downtime Hours' = CALCULATE(SUM(fact_downtime[minutes]), fact_downtime[is_failure] = 1) / 60
+		formatString: #,0.0
+		displayFolder: Downtime
+		lineageTag: 3b91050b-a6d9-572f-b665-9932894d60b1
+
+	measure Failures = CALCULATE(COUNTROWS(fact_downtime), fact_downtime[is_failure] = 1)
+		formatString: #,0
+		displayFolder: Downtime
+		lineageTag: 52393120-a728-52b2-8341-612bd470d895
+
+	measure 'MTTR min' = DIVIDE([Equipment Downtime Hours] * 60, [Failures])
+		formatString: #,0.0
+		displayFolder: Downtime
+		lineageTag: 9bccb575-058f-557d-9642-31cbf04e9a31
+
+	measure 'MTBF h' = DIVIDE(CALCULATE([Run Hours], KEEPFILTERS(TREATAS(VALUES(dim_equipment[plant_id]), dim_plant[plant_id]))), [Failures])
+		formatString: #,0.0
+		displayFolder: Downtime
+		lineageTag: eb7537ca-78f9-554a-8f16-7bb9c08f538b
+
+	measure 'Uptime %' = 1 - DIVIDE([Equipment Downtime Hours], [Scheduled Hours])
+		formatString: 0.0%
+		displayFolder: Downtime
+		lineageTag: 946c3027-b310-58a1-8b69-bcebf2811937
+
+	measure 'Target Uptime' = AVERAGE(dim_plant[target_uptime_pct]) / 100
+		formatString: 0.0%
+		displayFolder: Targets
+		lineageTag: 9f434dde-b463-5051-b4ad-4a1fae15afce
+
+	measure 'Downtime Cumulative %' = VAR cur = [Downtime Minutes] VAR tbl = ADDCOLUMNS(ALLSELECTED(dim_equipment[equipment_label]), "m", [Downtime Minutes]) RETURN DIVIDE(SUMX(FILTER(tbl, [m] >= cur), [m]), SUMX(tbl, [m]))
+		formatString: 0%
+		displayFolder: Downtime
+		lineageTag: 0a40f0ec-b612-5b58-8a09-0d67f5766f35
+
+	column event_id
+		dataType: string
+		lineageTag: 73665505-960b-59c4-9e7f-3df0ab6acfb8
+		summarizeBy: none
+		sourceColumn: event_id
+
+	column plant_id
+		dataType: string
+		lineageTag: be65f91d-c9ab-54ef-84f4-d9b44a67e9da
+		summarizeBy: none
+		sourceColumn: plant_id
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c86a3710-43c7-559c-94be-de06de93affb
+		summarizeBy: none
+		sourceColumn: date
+
+	column equipment_id
+		dataType: string
+		lineageTag: af639396-2be0-5a82-925f-3852aa5bbb9e
+		summarizeBy: none
+		sourceColumn: equipment_id
+
+	column category
+		dataType: string
+		lineageTag: 8651f079-cd14-526d-a469-a448ef9a12f4
+		summarizeBy: none
+		sourceColumn: category
+
+	column reason
+		dataType: string
+		lineageTag: 3dc53029-57c9-5304-87f3-fa87328b4090
+		summarizeBy: none
+		sourceColumn: reason
+
+	column minutes
+		dataType: int64
+		lineageTag: 1fdfcffb-cb80-5c6a-9742-c5fc39793e08
+		summarizeBy: sum
+		sourceColumn: minutes
+
+	column corrective_action
+		dataType: string
+		lineageTag: 7e6448e2-f54a-5a19-8e46-90c0cf2c9244
+		summarizeBy: none
+		sourceColumn: corrective_action
+
+	column root_cause_note
+		dataType: string
+		lineageTag: 10f78775-b33d-5f67-bf3d-258f43f50065
+		summarizeBy: none
+		sourceColumn: root_cause_note
+
+	column is_failure
+		dataType: int64
+		lineageTag: 4ca928e0-f745-57b5-b627-89334eba743f
+		summarizeBy: sum
+		sourceColumn: is_failure
+
+	column start_hour
+		dataType: int64
+		lineageTag: 5a28aa0c-37e7-5ddc-8040-4632d8ac793b
+		summarizeBy: none
+		sourceColumn: start_hour
+
+	partition fact_downtime = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fact_downtime.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"event_id", type text}, {"plant_id", type text}, {"date", type date}, {"equipment_id", type text}, {"category", type text}, {"reason", type text}, {"minutes", Int64.Type}, {"corrective_action", type text}, {"root_cause_note", type text}, {"is_failure", Int64.Type}, {"start_hour", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

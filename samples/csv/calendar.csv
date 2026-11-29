@@ -1,0 +1,245 @@
+date,year,month,month_name,iso_week,day_name,is_weekend,is_holiday,holiday_name,in_season,rain_mm,temp_high_c,temp_low_c,weather
+2026-04-01,2026,4,Apr,14,Wed,False,False,,False,6.9,14.1,5.3,Rain
+2026-04-02,2026,4,Apr,14,Thu,False,False,,False,0.0,11.5,3.6,Dry
+2026-04-03,2026,4,Apr,14,Fri,False,False,,False,0.0,11.9,0.1,Dry
+2026-04-04,2026,4,Apr,14,Sat,True,False,,False,0.0,12.6,1.8,Dry
+2026-04-05,2026,4,Apr,14,Sun,True,False,,False,0.0,11.2,2.0,Dry
+2026-04-06,2026,4,Apr,15,Mon,False,False,,False,0.0,12.8,4.6,Dry
+2026-04-07,2026,4,Apr,15,Tue,False,False,,False,0.0,15.2,4.9,Dry
+2026-04-08,2026,4,Apr,15,Wed,False,False,,False,3.8,11.5,1.6,Light rain
+2026-04-09,2026,4,Apr,15,Thu,False,False,,False,2.2,17.5,8.8,Light rain
+2026-04-10,2026,4,Apr,15,Fri,False,False,,False,0.0,11.5,2.3,Dry
+2026-04-11,2026,4,Apr,15,Sat,True,False,,False,0.0,12.9,2.4,Dry
+2026-04-12,2026,4,Apr,15,Sun,True,False,,False,0.0,14.9,4.4,Dry
+2026-04-13,2026,4,Apr,16,Mon,False,False,,False,4.4,16.6,5.9,Rain
+2026-04-14,2026,4,Apr,16,Tue,False,False,,False,0.0,21.9,13.1,Dry
+2026-04-15,2026,4,Apr,16,Wed,False,False,,False,0.0,19.5,10.2,Dry
+2026-04-16,2026,4,Apr,16,Thu,False,False,,False,0.0,18.0,8.9,Dry
+2026-04-17,2026,4,Apr,16,Fri,False,False,,False,11.1,17.0,7.5,Rain
+2026-04-18,2026,4,Apr,16,Sat,True,False,,False,17.3,10.9,0.2,Heavy rain
+2026-04-19,2026,4,Apr,16,Sun,True,False,,False,5.5,14.5,2.7,Rain
+2026-04-20,2026,4,Apr,17,Mon,False,False,,True,0.0,11.1,3.3,Dry
+2026-04-21,2026,4,Apr,17,Tue,False,False,,True,0.0,14.6,6.1,Dry
+2026-04-22,2026,4,Apr,17,Wed,False,False,,True,0.0,16.0,6.5,Dry
+2026-04-23,2026,4,Apr,17,Thu,False,False,,True,0.1,14.6,4.6,Light rain
+2026-04-24,2026,4,Apr,17,Fri,False,False,,True,0.0,17.0,5.4,Dry
+2026-04-25,2026,4,Apr,17,Sat,True,False,,True,21.4,14.5,4.2,Heavy rain
+2026-04-26,2026,4,Apr,17,Sun,True,False,,True,0.0,18.9,10.7,Dry
+2026-04-27,2026,4,Apr,18,Mon,False,False,,True,0.0,13.9,6.2,Dry
+2026-04-28,2026,4,Apr,18,Tue,False,False,,True,0.0,16.6,5.7,Dry
+2026-04-29,2026,4,Apr,18,Wed,False,False,,True,6.2,15.8,7.2,Rain
+2026-04-30,2026,4,Apr,18,Thu,False,False,,True,0.0,22.0,11.6,Dry
+2026-05-01,2026,5,May,18,Fri,False,False,,True,2.0,21.5,11.7,Light rain
+2026-05-02,2026,5,May,18,Sat,True,False,,True,4.7,18.4,9.6,Rain
+2026-05-03,2026,5,May,18,Sun,True,False,,True,2.3,20.0,8.9,Light rain
+2026-05-04,2026,5,May,19,Mon,False,False,,True,0.0,17.0,5.2,Dry
+2026-05-05,2026,5,May,19,Tue,False,False,,True,0.0,23.0,11.5,Dry
+2026-05-06,2026,5,May,19,Wed,False,False,,True,7.1,11.6,2.8,Rain
+2026-05-07,2026,5,May,19,Thu,False,False,,True,0.0,15.4,6.3,Dry
+2026-05-08,2026,5,May,19,Fri,False,False,,True,2.7,16.9,9.3,Light rain
+2026-05-09,2026,5,May,19,Sat,True,False,,True,0.6,20.5,11.9,Light rain
+2026-05-10,2026,5,May,19,Sun,True,False,,True,0.0,24.4,14.0,Dry
+2026-05-11,2026,5,May,20,Mon,False,False,,True,11.0,17.6,6.8,Rain
+2026-05-12,2026,5,May,20,Tue,False,False,,True,0.0,22.8,14.6,Dry
+2026-05-13,2026,5,May,20,Wed,False,False,,True,0.0,14.3,7.1,Dry
+2026-05-14,2026,5,May,20,Thu,False,False,,True,0.0,22.6,15.0,Dry
+2026-05-15,2026,5,May,20,Fri,False,False,,True,0.0,18.4,9.7,Dry
+2026-05-16,2026,5,May,20,Sat,True,False,,True,0.0,23.4,11.7,Dry
+2026-05-17,2026,5,May,20,Sun,True,False,,True,13.8,21.0,12.5,Heavy rain
+2026-05-18,2026,5,May,21,Mon,False,True,Victoria Day,True,0.0,19.2,7.9,Dry
+2026-05-19,2026,5,May,21,Tue,False,False,,True,0.0,20.5,10.4,Dry
+2026-05-20,2026,5,May,21,Wed,False,False,,True,0.0,25.1,14.8,Dry
+2026-05-21,2026,5,May,21,Thu,False,False,,True,0.0,20.1,10.3,Dry
+2026-05-22,2026,5,May,21,Fri,False,False,,True,0.0,24.4,14.2,Dry
+2026-05-23,2026,5,May,21,Sat,True,False,,True,0.0,23.6,15.8,Dry
+2026-05-24,2026,5,May,21,Sun,True,False,,True,0.0,25.8,14.9,Dry
+2026-05-25,2026,5,May,22,Mon,False,False,,True,0.0,21.8,11.0,Dry
+2026-05-26,2026,5,May,22,Tue,False,False,,True,0.0,23.5,16.1,Dry
+2026-05-27,2026,5,May,22,Wed,False,False,,True,16.5,21.5,13.2,Heavy rain
+2026-05-28,2026,5,May,22,Thu,False,False,,True,0.1,23.7,12.1,Light rain
+2026-05-29,2026,5,May,22,Fri,False,False,,True,0.0,22.0,12.9,Dry
+2026-05-30,2026,5,May,22,Sat,True,False,,True,0.0,23.9,14.3,Dry
+2026-05-31,2026,5,May,22,Sun,True,False,,True,0.0,26.2,16.3,Dry
+2026-06-01,2026,6,Jun,23,Mon,False,False,,True,0.0,22.0,10.6,Dry
+2026-06-02,2026,6,Jun,23,Tue,False,False,,True,1.3,19.8,10.3,Light rain
+2026-06-03,2026,6,Jun,23,Wed,False,False,,True,2.1,22.7,13.6,Light rain
+2026-06-04,2026,6,Jun,23,Thu,False,False,,True,0.0,22.4,10.4,Dry
+2026-06-05,2026,6,Jun,23,Fri,False,False,,True,0.0,24.0,16.9,Dry
+2026-06-06,2026,6,Jun,23,Sat,True,False,,True,0.0,29.0,21.4,Dry
+2026-06-07,2026,6,Jun,23,Sun,True,False,,True,0.6,30.8,20.1,Light rain
+2026-06-08,2026,6,Jun,24,Mon,False,False,,True,20.3,19.8,7.9,Heavy rain
+2026-06-09,2026,6,Jun,24,Tue,False,False,,True,0.0,21.4,10.4,Dry
+2026-06-10,2026,6,Jun,24,Wed,False,False,,True,0.0,27.9,18.3,Dry
+2026-06-11,2026,6,Jun,24,Thu,False,False,,True,20.8,19.3,12.3,Heavy rain
+2026-06-12,2026,6,Jun,24,Fri,False,False,,True,2.5,25.7,17.9,Light rain
+2026-06-13,2026,6,Jun,24,Sat,True,False,,True,8.2,23.7,13.0,Rain
+2026-06-14,2026,6,Jun,24,Sun,True,False,,True,0.0,24.8,13.9,Dry
+2026-06-15,2026,6,Jun,25,Mon,False,False,,True,0.0,24.5,12.9,Dry
+2026-06-16,2026,6,Jun,25,Tue,False,False,,True,0.0,23.1,13.6,Dry
+2026-06-17,2026,6,Jun,25,Wed,False,False,,True,0.8,22.1,11.4,Light rain
+2026-06-18,2026,6,Jun,25,Thu,False,False,,True,0.0,22.8,14.2,Dry
+2026-06-19,2026,6,Jun,25,Fri,False,False,,True,0.0,27.1,17.8,Dry
+2026-06-20,2026,6,Jun,25,Sat,True,False,,True,1.2,26.1,14.6,Light rain
+2026-06-21,2026,6,Jun,25,Sun,True,False,,True,0.0,28.8,19.8,Dry
+2026-06-22,2026,6,Jun,26,Mon,False,False,,True,0.0,24.8,17.4,Dry
+2026-06-23,2026,6,Jun,26,Tue,False,False,,True,0.0,31.2,22.3,Dry
+2026-06-24,2026,6,Jun,26,Wed,False,False,,True,0.0,26.5,15.7,Dry
+2026-06-25,2026,6,Jun,26,Thu,False,False,,True,0.0,23.9,12.5,Dry
+2026-06-26,2026,6,Jun,26,Fri,False,False,,True,0.0,24.4,13.0,Dry
+2026-06-27,2026,6,Jun,26,Sat,True,False,,True,0.0,25.0,14.4,Dry
+2026-06-28,2026,6,Jun,26,Sun,True,False,,True,0.0,29.6,20.2,Dry
+2026-06-29,2026,6,Jun,27,Mon,False,False,,True,0.0,26.8,15.3,Dry
+2026-06-30,2026,6,Jun,27,Tue,False,False,,True,0.0,26.3,16.1,Dry
+2026-07-01,2026,7,Jul,27,Wed,False,True,Canada Day,True,0.0,26.9,17.2,Dry
+2026-07-02,2026,7,Jul,27,Thu,False,False,,True,1.0,28.5,17.8,Light rain
+2026-07-03,2026,7,Jul,27,Fri,False,False,,True,7.3,17.4,8.9,Rain
+2026-07-04,2026,7,Jul,27,Sat,True,False,,True,0.0,28.8,20.9,Dry
+2026-07-05,2026,7,Jul,27,Sun,True,False,,True,0.0,27.0,15.2,Dry
+2026-07-06,2026,7,Jul,28,Mon,False,False,,True,0.0,21.2,13.7,Dry
+2026-07-07,2026,7,Jul,28,Tue,False,False,,True,0.0,31.5,22.7,Dry
+2026-07-08,2026,7,Jul,28,Wed,False,False,,True,12.9,22.6,14.9,Heavy rain
+2026-07-09,2026,7,Jul,28,Thu,False,False,,True,0.0,25.1,16.9,Dry
+2026-07-10,2026,7,Jul,28,Fri,False,False,,True,0.0,25.8,16.1,Dry
+2026-07-11,2026,7,Jul,28,Sat,True,False,,True,0.0,26.2,17.0,Dry
+2026-07-12,2026,7,Jul,28,Sun,True,False,,True,0.0,23.9,12.2,Dry
+2026-07-13,2026,7,Jul,29,Mon,False,False,,True,0.0,26.7,15.9,Dry
+2026-07-14,2026,7,Jul,29,Tue,False,False,,True,0.0,30.5,21.6,Dry
+2026-07-15,2026,7,Jul,29,Wed,False,False,,True,0.0,30.4,22.0,Dry
+2026-07-16,2026,7,Jul,29,Thu,False,False,,True,0.0,31.8,21.8,Dry
+2026-07-17,2026,7,Jul,29,Fri,False,False,,True,1.7,28.8,21.5,Light rain
+2026-07-18,2026,7,Jul,29,Sat,True,False,,True,0.0,29.6,19.0,Dry
+2026-07-19,2026,7,Jul,29,Sun,True,False,,True,9.3,30.1,18.6,Rain
+2026-07-20,2026,7,Jul,30,Mon,False,False,,True,0.0,27.2,20.1,Dry
+2026-07-21,2026,7,Jul,30,Tue,False,False,,True,0.0,25.4,18.0,Dry
+2026-07-22,2026,7,Jul,30,Wed,False,False,,True,0.0,28.3,19.1,Dry
+2026-07-23,2026,7,Jul,30,Thu,False,False,,True,0.0,29.0,20.6,Dry
+2026-07-24,2026,7,Jul,30,Fri,False,False,,True,2.5,26.5,15.1,Light rain
+2026-07-25,2026,7,Jul,30,Sat,True,False,,True,0.0,27.0,19.6,Dry
+2026-07-26,2026,7,Jul,30,Sun,True,False,,True,0.0,29.3,20.8,Dry
+2026-07-27,2026,7,Jul,31,Mon,False,False,,True,0.0,30.0,19.5,Dry
+2026-07-28,2026,7,Jul,31,Tue,False,False,,True,0.0,30.6,21.2,Dry
+2026-07-29,2026,7,Jul,31,Wed,False,False,,True,0.0,24.9,14.1,Dry
+2026-07-30,2026,7,Jul,31,Thu,False,False,,True,6.3,29.9,22.5,Rain
+2026-07-31,2026,7,Jul,31,Fri,False,False,,True,7.3,25.5,14.1,Rain
+2026-08-01,2026,8,Aug,31,Sat,True,False,,True,0.0,25.4,17.9,Dry
+2026-08-02,2026,8,Aug,31,Sun,True,False,,True,0.0,29.0,17.4,Dry
+2026-08-03,2026,8,Aug,32,Mon,False,True,Civic Holiday,True,0.0,23.6,15.9,Dry
+2026-08-04,2026,8,Aug,32,Tue,False,False,,True,0.0,24.9,17.9,Dry
+2026-08-05,2026,8,Aug,32,Wed,False,False,,True,0.0,27.1,16.7,Dry
+2026-08-06,2026,8,Aug,32,Thu,False,False,,True,15.2,21.0,9.9,Heavy rain
+2026-08-07,2026,8,Aug,32,Fri,False,False,,True,0.0,27.0,15.8,Dry
+2026-08-08,2026,8,Aug,32,Sat,True,False,,True,3.2,22.1,14.7,Light rain
+2026-08-09,2026,8,Aug,32,Sun,True,False,,True,0.0,27.9,18.4,Dry
+2026-08-10,2026,8,Aug,33,Mon,False,False,,True,0.0,27.6,17.6,Dry
+2026-08-11,2026,8,Aug,33,Tue,False,False,,True,0.0,27.6,17.1,Dry
+2026-08-12,2026,8,Aug,33,Wed,False,False,,True,0.0,25.2,15.3,Dry
+2026-08-13,2026,8,Aug,33,Thu,False,False,,True,0.0,24.0,16.2,Dry
+2026-08-14,2026,8,Aug,33,Fri,False,False,,True,0.0,27.4,15.9,Dry
+2026-08-15,2026,8,Aug,33,Sat,True,False,,True,0.0,23.6,15.2,Dry
+2026-08-16,2026,8,Aug,33,Sun,True,False,,True,0.0,30.9,21.8,Dry
+2026-08-17,2026,8,Aug,34,Mon,False,False,,True,0.0,28.1,18.6,Dry
+2026-08-18,2026,8,Aug,34,Tue,False,False,,True,0.0,29.1,19.4,Dry
+2026-08-19,2026,8,Aug,34,Wed,False,False,,True,0.0,23.9,13.9,Dry
+2026-08-20,2026,8,Aug,34,Thu,False,False,,True,0.0,30.5,19.9,Dry
+2026-08-21,2026,8,Aug,34,Fri,False,False,,True,0.0,23.2,13.2,Dry
+2026-08-22,2026,8,Aug,34,Sat,True,False,,True,0.0,27.5,15.8,Dry
+2026-08-23,2026,8,Aug,34,Sun,True,False,,True,0.0,27.7,16.1,Dry
+2026-08-24,2026,8,Aug,35,Mon,False,False,,True,0.0,35.0,23.1,Dry
+2026-08-25,2026,8,Aug,35,Tue,False,False,,True,0.0,27.5,17.8,Dry
+2026-08-26,2026,8,Aug,35,Wed,False,False,,True,8.9,23.0,11.8,Rain
+2026-08-27,2026,8,Aug,35,Thu,False,False,,True,0.0,30.1,19.3,Dry
+2026-08-28,2026,8,Aug,35,Fri,False,False,,True,0.0,27.6,18.8,Dry
+2026-08-29,2026,8,Aug,35,Sat,True,False,,True,0.0,30.5,19.0,Dry
+2026-08-30,2026,8,Aug,35,Sun,True,False,,True,3.7,27.1,15.9,Light rain
+2026-08-31,2026,8,Aug,36,Mon,False,False,,True,0.0,23.9,14.4,Dry
+2026-09-01,2026,9,Sep,36,Tue,False,False,,True,0.0,25.6,16.8,Dry
+2026-09-02,2026,9,Sep,36,Wed,False,False,,True,9.6,27.6,15.7,Rain
+2026-09-03,2026,9,Sep,36,Thu,False,False,,True,0.0,27.0,15.3,Dry
+2026-09-04,2026,9,Sep,36,Fri,False,False,,True,0.0,19.2,9.1,Dry
+2026-09-05,2026,9,Sep,36,Sat,True,False,,True,0.0,23.6,15.4,Dry
+2026-09-06,2026,9,Sep,36,Sun,True,False,,True,0.0,22.1,14.2,Dry
+2026-09-07,2026,9,Sep,37,Mon,False,True,Labour Day,True,0.0,20.8,13.7,Dry
+2026-09-08,2026,9,Sep,37,Tue,False,False,,True,6.4,16.4,8.8,Rain
+2026-09-09,2026,9,Sep,37,Wed,False,False,,True,0.0,24.2,15.3,Dry
+2026-09-10,2026,9,Sep,37,Thu,False,False,,True,0.0,26.7,14.8,Dry
+2026-09-11,2026,9,Sep,37,Fri,False,False,,True,1.0,22.6,13.7,Light rain
+2026-09-12,2026,9,Sep,37,Sat,True,False,,True,0.0,19.6,10.0,Dry
+2026-09-13,2026,9,Sep,37,Sun,True,False,,True,0.0,23.4,14.3,Dry
+2026-09-14,2026,9,Sep,38,Mon,False,False,,True,0.0,22.6,11.1,Dry
+2026-09-15,2026,9,Sep,38,Tue,False,False,,True,6.1,21.0,13.6,Rain
+2026-09-16,2026,9,Sep,38,Wed,False,False,,True,0.0,20.6,9.3,Dry
+2026-09-17,2026,9,Sep,38,Thu,False,False,,True,0.0,25.6,14.6,Dry
+2026-09-18,2026,9,Sep,38,Fri,False,False,,True,0.0,18.8,8.0,Dry
+2026-09-19,2026,9,Sep,38,Sat,True,False,,True,0.0,24.3,15.1,Dry
+2026-09-20,2026,9,Sep,38,Sun,True,False,,True,0.0,25.7,17.3,Dry
+2026-09-21,2026,9,Sep,39,Mon,False,False,,True,0.0,23.7,14.9,Dry
+2026-09-22,2026,9,Sep,39,Tue,False,False,,True,0.0,22.2,10.8,Dry
+2026-09-23,2026,9,Sep,39,Wed,False,False,,True,0.0,22.2,10.5,Dry
+2026-09-24,2026,9,Sep,39,Thu,False,False,,True,0.0,20.6,12.7,Dry
+2026-09-25,2026,9,Sep,39,Fri,False,False,,True,0.0,19.7,10.7,Dry
+2026-09-26,2026,9,Sep,39,Sat,True,False,,True,0.3,22.5,10.9,Light rain
+2026-09-27,2026,9,Sep,39,Sun,True,False,,True,11.0,14.7,3.0,Rain
+2026-09-28,2026,9,Sep,40,Mon,False,False,,True,0.0,18.7,7.2,Dry
+2026-09-29,2026,9,Sep,40,Tue,False,False,,True,18.8,22.0,10.5,Heavy rain
+2026-09-30,2026,9,Sep,40,Wed,False,False,,True,0.0,17.8,8.2,Dry
+2026-10-01,2026,10,Oct,40,Thu,False,False,,True,0.0,21.8,14.7,Dry
+2026-10-02,2026,10,Oct,40,Fri,False,False,,True,0.0,20.1,8.4,Dry
+2026-10-03,2026,10,Oct,40,Sat,True,False,,True,0.0,17.9,8.1,Dry
+2026-10-04,2026,10,Oct,40,Sun,True,False,,True,0.0,18.8,9.9,Dry
+2026-10-05,2026,10,Oct,41,Mon,False,False,,True,0.0,17.9,10.5,Dry
+2026-10-06,2026,10,Oct,41,Tue,False,False,,True,0.0,10.7,-0.2,Dry
+2026-10-07,2026,10,Oct,41,Wed,False,False,,True,0.0,20.4,9.4,Dry
+2026-10-08,2026,10,Oct,41,Thu,False,False,,True,0.0,20.1,10.1,Dry
+2026-10-09,2026,10,Oct,41,Fri,False,False,,True,0.0,16.3,6.2,Dry
+2026-10-10,2026,10,Oct,41,Sat,True,False,,True,0.0,21.1,10.3,Dry
+2026-10-11,2026,10,Oct,41,Sun,True,False,,True,0.0,17.3,7.6,Dry
+2026-10-12,2026,10,Oct,42,Mon,False,True,Thanksgiving,True,0.0,19.9,11.0,Dry
+2026-10-13,2026,10,Oct,42,Tue,False,False,,True,22.6,13.9,5.7,Heavy rain
+2026-10-14,2026,10,Oct,42,Wed,False,False,,True,5.7,15.0,7.7,Rain
+2026-10-15,2026,10,Oct,42,Thu,False,False,,True,0.0,16.4,4.8,Dry
+2026-10-16,2026,10,Oct,42,Fri,False,False,,True,4.6,17.8,7.3,Rain
+2026-10-17,2026,10,Oct,42,Sat,True,False,,True,14.4,15.4,3.4,Heavy rain
+2026-10-18,2026,10,Oct,42,Sun,True,False,,True,0.0,13.6,1.8,Dry
+2026-10-19,2026,10,Oct,43,Mon,False,False,,True,0.0,19.3,9.7,Dry
+2026-10-20,2026,10,Oct,43,Tue,False,False,,True,0.0,17.1,7.0,Dry
+2026-10-21,2026,10,Oct,43,Wed,False,False,,True,0.9,17.1,6.8,Light rain
+2026-10-22,2026,10,Oct,43,Thu,False,False,,True,0.0,14.9,3.9,Dry
+2026-10-23,2026,10,Oct,43,Fri,False,False,,True,0.0,19.6,12.2,Dry
+2026-10-24,2026,10,Oct,43,Sat,True,False,,True,0.0,14.0,2.9,Dry
+2026-10-25,2026,10,Oct,43,Sun,True,False,,True,4.8,12.8,5.0,Rain
+2026-10-26,2026,10,Oct,44,Mon,False,False,,True,0.0,11.3,3.9,Dry
+2026-10-27,2026,10,Oct,44,Tue,False,False,,True,10.8,12.6,1.9,Rain
+2026-10-28,2026,10,Oct,44,Wed,False,False,,True,0.0,15.4,5.7,Dry
+2026-10-29,2026,10,Oct,44,Thu,False,False,,True,0.0,17.1,7.5,Dry
+2026-10-30,2026,10,Oct,44,Fri,False,False,,True,0.0,12.0,4.8,Dry
+2026-10-31,2026,10,Oct,44,Sat,True,False,,True,0.0,14.7,3.9,Dry
+2026-11-01,2026,11,Nov,44,Sun,True,False,,True,0.0,17.0,8.7,Dry
+2026-11-02,2026,11,Nov,45,Mon,False,False,,True,0.0,5.2,-4.6,Dry
+2026-11-03,2026,11,Nov,45,Tue,False,False,,True,0.0,18.4,8.2,Dry
+2026-11-04,2026,11,Nov,45,Wed,False,False,,True,0.0,10.6,0.8,Dry
+2026-11-05,2026,11,Nov,45,Thu,False,False,,True,0.0,10.9,-0.3,Dry
+2026-11-06,2026,11,Nov,45,Fri,False,False,,True,0.0,11.8,2.2,Dry
+2026-11-07,2026,11,Nov,45,Sat,True,False,,True,4.4,9.4,-2.6,Rain
+2026-11-08,2026,11,Nov,45,Sun,True,False,,True,0.0,11.8,0.9,Dry
+2026-11-09,2026,11,Nov,46,Mon,False,False,,True,0.0,13.1,2.2,Dry
+2026-11-10,2026,11,Nov,46,Tue,False,False,,True,0.0,13.2,4.2,Dry
+2026-11-11,2026,11,Nov,46,Wed,False,False,,True,3.6,15.4,3.9,Light rain
+2026-11-12,2026,11,Nov,46,Thu,False,False,,True,0.0,13.7,2.6,Dry
+2026-11-13,2026,11,Nov,46,Fri,False,False,,True,0.0,12.2,5.1,Dry
+2026-11-14,2026,11,Nov,46,Sat,True,False,,True,10.5,8.7,-3.0,Rain
+2026-11-15,2026,11,Nov,46,Sun,True,False,,True,9.0,8.4,1.1,Rain
+2026-11-16,2026,11,Nov,47,Mon,False,False,,True,0.0,12.1,1.8,Dry
+2026-11-17,2026,11,Nov,47,Tue,False,False,,True,0.0,12.8,1.0,Dry
+2026-11-18,2026,11,Nov,47,Wed,False,False,,True,0.0,9.7,1.7,Dry
+2026-11-19,2026,11,Nov,47,Thu,False,False,,True,0.3,10.1,-0.1,Light rain
+2026-11-20,2026,11,Nov,47,Fri,False,False,,True,0.0,11.7,2.4,Dry
+2026-11-21,2026,11,Nov,47,Sat,True,False,,False,1.2,9.0,-0.4,Light rain
+2026-11-22,2026,11,Nov,47,Sun,True,False,,False,12.8,3.3,-8.5,Heavy rain
+2026-11-23,2026,11,Nov,48,Mon,False,False,,False,2.2,5.1,-6.3,Light rain
+2026-11-24,2026,11,Nov,48,Tue,False,False,,False,0.0,11.8,2.8,Dry
+2026-11-25,2026,11,Nov,48,Wed,False,False,,False,0.0,8.8,1.2,Dry
+2026-11-26,2026,11,Nov,48,Thu,False,False,,False,0.0,3.5,-4.2,Dry
+2026-11-27,2026,11,Nov,48,Fri,False,False,,False,0.0,8.0,0.5,Dry
+2026-11-28,2026,11,Nov,48,Sat,True,False,,False,0.0,9.2,-0.9,Dry
+2026-11-29,2026,11,Nov,48,Sun,True,False,,False,0.0,6.5,-3.4,Dry
+2026-11-30,2026,11,Nov,49,Mon,False,False,,False,0.0,7.6,-3.2,Dry

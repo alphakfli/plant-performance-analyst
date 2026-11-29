@@ -1,0 +1,14 @@
+item,unit,price_cad,valid_from
+Natural gas,m3,0.3,2026-04-01
+Electricity,kWh,0.14,2026-04-01
+Plant labour (loaded),h,46.0,2026-04-01
+Truck standby,h,110.0,2026-04-01
+Baghouse filter bag,each,95.0,2026-04-01
+Asphalt binder,t,885.0,2026-04-01
+Asphalt binder,t,905.0,2026-05-01
+Asphalt binder,t,930.0,2026-06-01
+Asphalt binder,t,950.0,2026-07-01
+Asphalt binder,t,955.0,2026-08-01
+Asphalt binder,t,940.0,2026-09-01
+Asphalt binder,t,920.0,2026-10-01
+Asphalt binder,t,900.0,2026-11-01

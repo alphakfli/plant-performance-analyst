@@ -1,0 +1,42 @@
+equipment_id,plant_id,equipment_name,equipment_type,criticality
+P01-CFB,P01,Cold feed bins and collector belt,Cold feed,High
+P01-RAP,P01,RAP feeder,Cold feed,Medium
+P01-DRY,P01,Dryer drum,Dryer,High
+P01-BRN,P01,Burner,Burner,High
+P01-BGH,P01,Baghouse,Emissions,High
+P01-DSC,P01,Drag slat conveyor,Conveying,High
+P01-SIL,P01,Storage silos and gates,Storage,Medium
+P01-ACS,P01,Binder tank and pump,Binder system,High
+P01-SCL,P01,Load-out scale and ticketing,Load-out,Medium
+P01-CTL,P01,Control room and PLC,Controls,High
+P02-CFB,P02,Cold feed bins and collector belt,Cold feed,High
+P02-RAP,P02,RAP feeder,Cold feed,Medium
+P02-DRY,P02,Dryer drum,Dryer,High
+P02-BRN,P02,Burner,Burner,High
+P02-BGH,P02,Baghouse,Emissions,High
+P02-DSC,P02,Drag slat conveyor,Conveying,High
+P02-SIL,P02,Storage silos and gates,Storage,Medium
+P02-ACS,P02,Binder tank and pump,Binder system,High
+P02-SCL,P02,Load-out scale and ticketing,Load-out,Medium
+P02-CTL,P02,Control room and PLC,Controls,High
+P02-TWR,P02,Batch tower screens and pugmill,Batch tower,High
+P03-CFB,P03,Cold feed bins and collector belt,Cold feed,High
+P03-RAP,P03,RAP feeder,Cold feed,Medium
+P03-DRY,P03,Dryer drum,Dryer,High
+P03-BRN,P03,Burner,Burner,High
+P03-BGH,P03,Baghouse,Emissions,High
+P03-DSC,P03,Drag slat conveyor,Conveying,High
+P03-SIL,P03,Storage silos and gates,Storage,Medium
+P03-ACS,P03,Binder tank and pump,Binder system,High
+P03-SCL,P03,Load-out scale and ticketing,Load-out,Medium
+P03-CTL,P03,Control room and PLC,Controls,High
+P04-CFB,P04,Cold feed bins and collector belt,Cold feed,High
+P04-RAP,P04,RAP feeder,Cold feed,Medium
+P04-DRY,P04,Dryer drum,Dryer,High
+P04-BRN,P04,Burner,Burner,High
+P04-BGH,P04,Baghouse,Emissions,High
+P04-DSC,P04,Drag slat conveyor,Conveying,High
+P04-SIL,P04,Storage silos and gates,Storage,Medium
+P04-ACS,P04,Binder tank and pump,Binder system,High
+P04-SCL,P04,Load-out scale and ticketing,Load-out,Medium
+P04-CTL,P04,Control room and PLC,Controls,High

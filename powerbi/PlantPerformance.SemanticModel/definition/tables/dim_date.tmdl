@@ -1,0 +1,110 @@
+table dim_date
+	lineageTag: 614e583f-7620-5698-9aec-820462b8a041
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isKey
+		lineageTag: 460c8622-adf3-5f38-b5bc-37b4bbdd265f
+		summarizeBy: none
+		sourceColumn: date
+
+	column year
+		dataType: int64
+		lineageTag: 698726dc-900b-59d1-9c69-8df9730114fe
+		summarizeBy: none
+		sourceColumn: year
+
+	column month
+		dataType: int64
+		lineageTag: b1b4b533-9e10-59c7-9cb4-c5ef27dece63
+		summarizeBy: none
+		sourceColumn: month
+
+	column month_name
+		dataType: string
+		sortByColumn: month
+		lineageTag: 3f8a99c7-0a06-5196-be7f-47be0475a671
+		summarizeBy: none
+		sourceColumn: month_name
+
+	column month_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 45f6aaf2-0790-5d5a-b05b-a20bef41fc81
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column iso_week
+		dataType: int64
+		lineageTag: 7741d9ae-62bd-59cc-aeb7-0f3d3d4d52d3
+		summarizeBy: none
+		sourceColumn: iso_week
+
+	column week_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 54fcff7c-4bd7-5ee2-91f4-7f3524d6df0e
+		summarizeBy: none
+		sourceColumn: week_start
+
+	column day_name
+		dataType: string
+		lineageTag: 356243d0-027f-5fe7-904d-530c4ba617c8
+		summarizeBy: none
+		sourceColumn: day_name
+
+	column is_weekend
+		dataType: int64
+		lineageTag: af24d8b1-d3a9-50ba-8f7b-f2fbc897e5d8
+		summarizeBy: sum
+		sourceColumn: is_weekend
+
+	column is_holiday
+		dataType: int64
+		lineageTag: bf918df9-bc6b-5a0b-b56f-2f0e514d541f
+		summarizeBy: sum
+		sourceColumn: is_holiday
+
+	column holiday_name
+		dataType: string
+		lineageTag: 4b9a8908-7bde-5147-a4ce-8d342d3c1e70
+		summarizeBy: none
+		sourceColumn: holiday_name
+
+	column in_season
+		dataType: int64
+		lineageTag: 8d92a6c7-8836-5ed4-858d-8594fc05db26
+		summarizeBy: sum
+		sourceColumn: in_season
+
+	column rain_mm
+		dataType: double
+		lineageTag: 404db632-1c47-58d8-bf08-7faf8da71849
+		summarizeBy: sum
+		sourceColumn: rain_mm
+
+	column temp_high_c
+		dataType: double
+		lineageTag: a86a1006-79c1-5dc1-bab1-35ad19a119be
+		summarizeBy: sum
+		sourceColumn: temp_high_c
+
+	column weather
+		dataType: string
+		lineageTag: 26753a56-1aa6-535d-b5e8-05cbfc564032
+		summarizeBy: none
+		sourceColumn: weather
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_date.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"date", type date}, {"year", Int64.Type}, {"month", Int64.Type}, {"month_name", type text}, {"month_start", type date}, {"iso_week", Int64.Type}, {"week_start", type date}, {"day_name", type text}, {"is_weekend", Int64.Type}, {"is_holiday", Int64.Type}, {"holiday_name", type text}, {"in_season", Int64.Type}, {"rain_mm", type number}, {"temp_high_c", type number}, {"weather", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

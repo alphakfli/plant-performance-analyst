@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plant-performance-analyst"
+version = "0.1.0"
+description = "Asphalt plant performance analysis: KPIs vs target, downtime Pareto and MTBF/MTTR, fuel vs moisture, binder and air-void control charts, cost per tonne, and costed findings. Fictional sample data."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Alpha Li" }]
+keywords = ["asphalt plant", "manufacturing analytics", "KPI", "downtime Pareto", "MTBF", "SPC", "Power BI", "Excel"]
+dependencies = [
+  "pandas>=2.1,<4",
+  "numpy>=1.26",
+  "openpyxl>=3.1",
+  "reportlab>=4.0",
+  "plotly>=5.18",
+  "streamlit>=1.40",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/streamlit_app.py" = ["E402"]   # imports follow the sys.path setup for Streamlit Community Cloud

@@ -1,0 +1,42 @@
+equipment_id,plant_id,plant_label,equipment_name,equipment_label,equipment_type,criticality
+P01-CFB,P01,P01 North Yard,Cold feed bins and collector belt,P01-CFB Cold feed bins and collector belt,Cold feed,High
+P01-RAP,P01,P01 North Yard,RAP feeder,P01-RAP RAP feeder,Cold feed,Medium
+P01-DRY,P01,P01 North Yard,Dryer drum,P01-DRY Dryer drum,Dryer,High
+P01-BRN,P01,P01 North Yard,Burner,P01-BRN Burner,Burner,High
+P01-BGH,P01,P01 North Yard,Baghouse,P01-BGH Baghouse,Emissions,High
+P01-DSC,P01,P01 North Yard,Drag slat conveyor,P01-DSC Drag slat conveyor,Conveying,High
+P01-SIL,P01,P01 North Yard,Storage silos and gates,P01-SIL Storage silos and gates,Storage,Medium
+P01-ACS,P01,P01 North Yard,Binder tank and pump,P01-ACS Binder tank and pump,Binder system,High
+P01-SCL,P01,P01 North Yard,Load-out scale and ticketing,P01-SCL Load-out scale and ticketing,Load-out,Medium
+P01-CTL,P01,P01 North Yard,Control room and PLC,P01-CTL Control room and PLC,Controls,High
+P02-CFB,P02,P02 Eastside,Cold feed bins and collector belt,P02-CFB Cold feed bins and collector belt,Cold feed,High
+P02-RAP,P02,P02 Eastside,RAP feeder,P02-RAP RAP feeder,Cold feed,Medium
+P02-DRY,P02,P02 Eastside,Dryer drum,P02-DRY Dryer drum,Dryer,High
+P02-BRN,P02,P02 Eastside,Burner,P02-BRN Burner,Burner,High
+P02-BGH,P02,P02 Eastside,Baghouse,P02-BGH Baghouse,Emissions,High
+P02-DSC,P02,P02 Eastside,Drag slat conveyor,P02-DSC Drag slat conveyor,Conveying,High
+P02-SIL,P02,P02 Eastside,Storage silos and gates,P02-SIL Storage silos and gates,Storage,Medium
+P02-ACS,P02,P02 Eastside,Binder tank and pump,P02-ACS Binder tank and pump,Binder system,High
+P02-SCL,P02,P02 Eastside,Load-out scale and ticketing,P02-SCL Load-out scale and ticketing,Load-out,Medium
+P02-CTL,P02,P02 Eastside,Control room and PLC,P02-CTL Control room and PLC,Controls,High
+P02-TWR,P02,P02 Eastside,Batch tower screens and pugmill,P02-TWR Batch tower screens and pugmill,Batch tower,High
+P03-CFB,P03,P03 River Road,Cold feed bins and collector belt,P03-CFB Cold feed bins and collector belt,Cold feed,High
+P03-RAP,P03,P03 River Road,RAP feeder,P03-RAP RAP feeder,Cold feed,Medium
+P03-DRY,P03,P03 River Road,Dryer drum,P03-DRY Dryer drum,Dryer,High
+P03-BRN,P03,P03 River Road,Burner,P03-BRN Burner,Burner,High
+P03-BGH,P03,P03 River Road,Baghouse,P03-BGH Baghouse,Emissions,High
+P03-DSC,P03,P03 River Road,Drag slat conveyor,P03-DSC Drag slat conveyor,Conveying,High
+P03-SIL,P03,P03 River Road,Storage silos and gates,P03-SIL Storage silos and gates,Storage,Medium
+P03-ACS,P03,P03 River Road,Binder tank and pump,P03-ACS Binder tank and pump,Binder system,High
+P03-SCL,P03,P03 River Road,Load-out scale and ticketing,P03-SCL Load-out scale and ticketing,Load-out,Medium
+P03-CTL,P03,P03 River Road,Control room and PLC,P03-CTL Control room and PLC,Controls,High
+P04-CFB,P04,P04 Westgate,Cold feed bins and collector belt,P04-CFB Cold feed bins and collector belt,Cold feed,High
+P04-RAP,P04,P04 Westgate,RAP feeder,P04-RAP RAP feeder,Cold feed,Medium
+P04-DRY,P04,P04 Westgate,Dryer drum,P04-DRY Dryer drum,Dryer,High
+P04-BRN,P04,P04 Westgate,Burner,P04-BRN Burner,Burner,High
+P04-BGH,P04,P04 Westgate,Baghouse,P04-BGH Baghouse,Emissions,High
+P04-DSC,P04,P04 Westgate,Drag slat conveyor,P04-DSC Drag slat conveyor,Conveying,High
+P04-SIL,P04,P04 Westgate,Storage silos and gates,P04-SIL Storage silos and gates,Storage,Medium
+P04-ACS,P04,P04 Westgate,Binder tank and pump,P04-ACS Binder tank and pump,Binder system,High
+P04-SCL,P04,P04 Westgate,Load-out scale and ticketing,P04-SCL Load-out scale and ticketing,Load-out,Medium
+P04-CTL,P04,P04 Westgate,Control room and PLC,P04-CTL Control room and PLC,Controls,High

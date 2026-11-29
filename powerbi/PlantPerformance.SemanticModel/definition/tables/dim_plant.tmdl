@@ -1,0 +1,110 @@
+table dim_plant
+	lineageTag: e472838e-96d7-5aff-a225-75cd80f4efec
+
+	column plant_id
+		dataType: string
+		lineageTag: efc18ff0-97dd-5a5f-8c2a-34f0a71cedc1
+		summarizeBy: none
+		sourceColumn: plant_id
+
+	column plant_name
+		dataType: string
+		lineageTag: cf52f5a4-031e-5430-984d-c35b265df979
+		summarizeBy: none
+		sourceColumn: plant_name
+
+	column region
+		dataType: string
+		lineageTag: d5006172-b72f-57f1-b01b-c5be09b875a2
+		summarizeBy: none
+		sourceColumn: region
+
+	column plant_type
+		dataType: string
+		lineageTag: 4381ab8e-d90a-5749-8e7c-a1dae7c7f545
+		summarizeBy: none
+		sourceColumn: plant_type
+
+	column rated_tph
+		dataType: int64
+		lineageTag: 0e6f74ae-1c93-5e08-bd95-c42ac6337b6b
+		summarizeBy: none
+		sourceColumn: rated_tph
+
+	column loadout_lanes
+		dataType: int64
+		lineageTag: 8280e6b9-7bfd-5d82-b0de-c64b3466078d
+		summarizeBy: none
+		sourceColumn: loadout_lanes
+
+	column sand_storage
+		dataType: string
+		lineageTag: 93db7029-c7b5-5460-86e9-32ec27d2fd13
+		summarizeBy: none
+		sourceColumn: sand_storage
+
+	column crew_size
+		dataType: int64
+		lineageTag: 4a16a1a9-f0c2-5600-8a23-20bcc42c55f6
+		summarizeBy: none
+		sourceColumn: crew_size
+
+	column plant_label
+		dataType: string
+		lineageTag: 64c875d6-cd54-5d75-8538-c95feea496c2
+		summarizeBy: none
+		sourceColumn: plant_label
+
+	column target_tph
+		dataType: double
+		lineageTag: 6a80060f-bf06-585f-88d2-c9cdc2fa2b08
+		summarizeBy: none
+		sourceColumn: target_tph
+
+	column target_uptime_pct
+		dataType: double
+		lineageTag: b107ffaf-adb3-589a-98ce-cc7c108b508e
+		summarizeBy: none
+		sourceColumn: target_uptime_pct
+
+	column target_fuel_m3_t
+		dataType: double
+		lineageTag: a5c3012a-a0b1-5ee0-a730-88cb91009097
+		summarizeBy: none
+		sourceColumn: target_fuel_m3_t
+
+	column target_cost_t
+		dataType: double
+		lineageTag: 3ed36de2-e3b7-51ab-8d0d-1ea36b9c89f8
+		summarizeBy: none
+		sourceColumn: target_cost_t
+
+	column target_qc_pass_pct
+		dataType: double
+		lineageTag: 3604a308-4f31-5228-82de-9d0ac86a404b
+		summarizeBy: none
+		sourceColumn: target_qc_pass_pct
+
+	column target_wait_min
+		dataType: double
+		lineageTag: 7b1cdc7b-fa9e-5329-9d98-1a18f02dd552
+		summarizeBy: none
+		sourceColumn: target_wait_min
+
+	column standby_rate_cad_h
+		dataType: double
+		lineageTag: f4c8fa75-fb19-5e78-8c08-959a90f97aa8
+		summarizeBy: none
+		sourceColumn: standby_rate_cad_h
+
+	partition dim_plant = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_plant.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"plant_id", type text}, {"plant_name", type text}, {"region", type text}, {"plant_type", type text}, {"rated_tph", Int64.Type}, {"loadout_lanes", Int64.Type}, {"sand_storage", type text}, {"crew_size", Int64.Type}, {"plant_label", type text}, {"target_tph", type number}, {"target_uptime_pct", type number}, {"target_fuel_m3_t", type number}, {"target_cost_t", type number}, {"target_qc_pass_pct", type number}, {"target_wait_min", type number}, {"standby_rate_cad_h", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

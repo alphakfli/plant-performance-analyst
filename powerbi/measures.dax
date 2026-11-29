@@ -1,0 +1,159 @@
+// fact_production / Production
+Tonnes =
+    SUM(fact_production[tonnes_produced])
+
+// fact_production / Production
+Run Hours =
+    SUM(fact_production[run_hours])
+
+// fact_production / Production
+Scheduled Hours =
+    SUM(fact_production[scheduled_hours])
+
+// fact_production / Production
+Tonnes per Run Hour =
+    DIVIDE([Tonnes], [Run Hours])
+
+// fact_production / Targets
+Target TPH =
+    AVERAGE(dim_plant[target_tph])
+
+// fact_production / Targets
+TPH vs Target =
+    [Tonnes per Run Hour] - [Target TPH]
+
+// fact_production / Energy
+Fuel m3 =
+    SUM(fact_production[fuel_m3])
+
+// fact_production / Energy
+Fuel per Tonne =
+    DIVIDE([Fuel m3], [Tonnes])
+
+// fact_production / Targets
+Target Fuel per Tonne =
+    AVERAGE(dim_plant[target_fuel_m3_t])
+
+// fact_production / Energy
+Avg Moisture % =
+    DIVIDE(SUMX(fact_production, fact_production[aggregate_moisture_pct] * fact_production[tonnes_produced]), [Tonnes]) / 100
+
+// fact_production / Energy
+Avg Mix Temp C =
+    AVERAGE(fact_production[mix_temp_c])
+
+// fact_production / Energy
+Wet Days =
+    SUM(fact_production[wet_day])
+
+// fact_production / Quality
+Binder Giveaway t =
+    SUM(fact_production[binder_giveaway_t])
+
+// fact_production / Quality
+Binder Giveaway CAD =
+    SUMX(fact_production, fact_production[binder_giveaway_t] * fact_production[binder_price])
+
+// fact_production / Quality
+Binder Over Design % =
+    DIVIDE([Binder Giveaway t], [Tonnes])
+
+// fact_downtime / Downtime
+Downtime Minutes =
+    SUM(fact_downtime[minutes])
+
+// fact_downtime / Downtime
+Downtime Hours =
+    [Downtime Minutes] / 60
+
+// fact_downtime / Downtime
+Equipment Downtime Hours =
+    CALCULATE(SUM(fact_downtime[minutes]), fact_downtime[is_failure] = 1) / 60
+
+// fact_downtime / Downtime
+Failures =
+    CALCULATE(COUNTROWS(fact_downtime), fact_downtime[is_failure] = 1)
+
+// fact_downtime / Downtime
+MTTR min =
+    DIVIDE([Equipment Downtime Hours] * 60, [Failures])
+
+// fact_downtime / Downtime
+MTBF h =
+    DIVIDE(CALCULATE([Run Hours], KEEPFILTERS(TREATAS(VALUES(dim_equipment[plant_id]), dim_plant[plant_id]))), [Failures])
+
+// fact_downtime / Downtime
+Uptime % =
+    1 - DIVIDE([Equipment Downtime Hours], [Scheduled Hours])
+
+// fact_downtime / Targets
+Target Uptime =
+    AVERAGE(dim_plant[target_uptime_pct]) / 100
+
+// fact_downtime / Downtime
+Downtime Cumulative % =
+    VAR cur = [Downtime Minutes] VAR tbl = ADDCOLUMNS(ALLSELECTED(dim_equipment[equipment_label]), "m", [Downtime Minutes]) RETURN DIVIDE(SUMX(FILTER(tbl, [m] >= cur), [m]), SUMX(tbl, [m]))
+
+// fact_quality / Quality
+QC Tests =
+    COUNTROWS(fact_quality)
+
+// fact_quality / Quality
+QC Pass Rate =
+    DIVIDE(SUM(fact_quality[passed]), [QC Tests])
+
+// fact_quality / Targets
+Target QC Pass =
+    AVERAGE(dim_plant[target_qc_pass_pct]) / 100
+
+// fact_quality / Quality
+Avg Binder Deviation =
+    AVERAGE(fact_quality[binder_dev])
+
+// fact_quality / Quality
+Avg Binder % =
+    AVERAGE(fact_quality[binder_content_pct])
+
+// fact_quality / Quality
+Avg Air Voids % =
+    AVERAGE(fact_quality[air_voids_pct])
+
+// fact_quality / Quality
+Binder Out of Spec % =
+    1 - DIVIDE(SUM(fact_quality[binder_ok]), [QC Tests])
+
+// fact_cost / Cost
+Total Cost CAD =
+    SUM(fact_cost[amount_cad])
+
+// fact_cost / Cost
+Cost per Tonne =
+    DIVIDE([Total Cost CAD], [Tonnes])
+
+// fact_cost / Targets
+Target Cost per Tonne =
+    AVERAGE(dim_plant[target_cost_t])
+
+// fact_loadout / Load-out
+Loads =
+    COUNTROWS(fact_loadout)
+
+// fact_loadout / Load-out
+Avg Truck Wait min =
+    AVERAGE(fact_loadout[wait_min])
+
+// fact_loadout / Load-out
+Loads Waiting Over 20 min % =
+    DIVIDE(CALCULATE(COUNTROWS(fact_loadout), fact_loadout[wait_min] > 20), [Loads])
+
+// fact_loadout / Load-out
+Truck Hours Over Target =
+    SUMX(fact_loadout, MAX(0, fact_loadout[wait_min] - RELATED(dim_plant[target_wait_min]))) / 60
+
+// fact_loadout / Load-out
+Standby Cost CAD =
+    SUMX(fact_loadout, MAX(0, fact_loadout[wait_min] - RELATED(dim_plant[target_wait_min])) / 60 * RELATED(dim_plant[standby_rate_cad_h]))
+
+// fact_loadout / Targets
+Target Wait min =
+    AVERAGE(dim_plant[target_wait_min])

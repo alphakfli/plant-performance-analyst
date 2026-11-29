@@ -1,0 +1,25 @@
+plant_id,kpi,target,unit,better_when
+P01,Tonnes per run hour,246.0,t/h,Higher
+P01,Uptime,95.0,%,Higher
+P01,Fuel per tonne,7.0,m3/t,Lower
+P01,Cost per tonne,68.0,CAD/t,Lower
+P01,QC pass rate,95.0,%,Higher
+P01,Truck wait at load-out,10.0,min,Lower
+P02,Tonnes per run hour,197.0,t/h,Higher
+P02,Uptime,95.0,%,Higher
+P02,Fuel per tonne,7.4,m3/t,Lower
+P02,Cost per tonne,68.0,CAD/t,Lower
+P02,QC pass rate,95.0,%,Higher
+P02,Truck wait at load-out,10.0,min,Lower
+P03,Tonnes per run hour,287.0,t/h,Higher
+P03,Uptime,95.0,%,Higher
+P03,Fuel per tonne,7.0,m3/t,Lower
+P03,Cost per tonne,68.0,CAD/t,Lower
+P03,QC pass rate,95.0,%,Higher
+P03,Truck wait at load-out,10.0,min,Lower
+P04,Tonnes per run hour,230.0,t/h,Higher
+P04,Uptime,95.0,%,Higher
+P04,Fuel per tonne,7.0,m3/t,Lower
+P04,Cost per tonne,68.0,CAD/t,Lower
+P04,QC pass rate,95.0,%,Higher
+P04,Truck wait at load-out,10.0,min,Lower

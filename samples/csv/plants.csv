@@ -1,0 +1,5 @@
+plant_id,plant_name,company,region,plant_type,rated_tph,loadout_lanes,sand_storage,aggregate_cost_per_t,crew_size,shift_start,fuel
+P01,North Yard,Northbridge Paving Materials,North,Drum,300,2,Open stockpile,17.4,9,06:00,Natural gas
+P02,Eastside,Northbridge Paving Materials,East,Batch,240,2,Covered,18.1,10,06:00,Natural gas
+P03,River Road,Northbridge Paving Materials,Central,Drum,350,3,Covered,16.2,9,06:00,Natural gas
+P04,Westgate,Northbridge Paving Materials,West,Drum,280,1,Covered,17.8,9,06:00,Natural gas

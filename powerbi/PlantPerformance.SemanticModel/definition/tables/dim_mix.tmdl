@@ -1,0 +1,122 @@
+table dim_mix
+	lineageTag: 73d099a7-41d9-5738-b714-a619f2086ec3
+
+	column mix_id
+		dataType: string
+		lineageTag: 417707f0-387c-5744-93a1-22fabc65d0c2
+		summarizeBy: none
+		sourceColumn: mix_id
+
+	column mix_name
+		dataType: string
+		lineageTag: 5b1641b0-aab7-5cdc-a688-a82e8662b589
+		summarizeBy: none
+		sourceColumn: mix_name
+
+	column layer
+		dataType: string
+		lineageTag: 7e901c9f-57a0-5f04-8f5d-40ccabdae3b7
+		summarizeBy: none
+		sourceColumn: layer
+
+	column binder_grade
+		dataType: string
+		lineageTag: 0ec6721a-1002-57eb-b0dc-9abe007f85f3
+		summarizeBy: none
+		sourceColumn: binder_grade
+
+	column binder_target_pct
+		dataType: double
+		lineageTag: c4e4a747-8c73-5f9a-ae8d-959946843f99
+		summarizeBy: none
+		sourceColumn: binder_target_pct
+
+	column binder_lower_pct
+		dataType: double
+		lineageTag: 3427e06c-800e-57fb-b5f0-4ea2aaf0e59d
+		summarizeBy: none
+		sourceColumn: binder_lower_pct
+
+	column binder_upper_pct
+		dataType: double
+		lineageTag: 33dc443b-67e9-5587-bba1-a7527cbc90e0
+		summarizeBy: none
+		sourceColumn: binder_upper_pct
+
+	column air_voids_target_pct
+		dataType: double
+		lineageTag: 36db2e32-10a5-5df0-b79b-9463a1c6ee45
+		summarizeBy: none
+		sourceColumn: air_voids_target_pct
+
+	column air_voids_lower_pct
+		dataType: double
+		lineageTag: f079ffe9-23f3-5b6d-9405-41b056024da5
+		summarizeBy: none
+		sourceColumn: air_voids_lower_pct
+
+	column air_voids_upper_pct
+		dataType: double
+		lineageTag: e0527e84-417b-5bc6-965f-497b716858bd
+		summarizeBy: none
+		sourceColumn: air_voids_upper_pct
+
+	column passing_4_75_target_pct
+		dataType: double
+		lineageTag: 07a92678-e496-57cb-a0a8-cac6b87942df
+		summarizeBy: none
+		sourceColumn: passing_4_75_target_pct
+
+	column passing_4_75_lower_pct
+		dataType: double
+		lineageTag: 8d4dfcb8-5887-5e59-a576-d6ca385b7d27
+		summarizeBy: none
+		sourceColumn: passing_4_75_lower_pct
+
+	column passing_4_75_upper_pct
+		dataType: double
+		lineageTag: ad6a9859-e64a-5d9c-a9be-f577317786f3
+		summarizeBy: none
+		sourceColumn: passing_4_75_upper_pct
+
+	column passing_0_075_target_pct
+		dataType: double
+		lineageTag: d8de066f-a4ca-57bf-853a-d4d22f2b3685
+		summarizeBy: none
+		sourceColumn: passing_0_075_target_pct
+
+	column passing_0_075_lower_pct
+		dataType: double
+		lineageTag: f39516cd-0171-5173-9960-7e2f9cee618a
+		summarizeBy: none
+		sourceColumn: passing_0_075_lower_pct
+
+	column passing_0_075_upper_pct
+		dataType: double
+		lineageTag: af76fce1-5d1c-5e9b-ae7b-70d65aef7bfa
+		summarizeBy: none
+		sourceColumn: passing_0_075_upper_pct
+
+	column max_aggregate_mm
+		dataType: double
+		lineageTag: b3012194-5bc3-527f-ab35-d946aaa4d764
+		summarizeBy: sum
+		sourceColumn: max_aggregate_mm
+
+	column mix_temp_target_c
+		dataType: int64
+		lineageTag: 00d8ea5a-0ff3-5ec6-9785-19486a56ad36
+		summarizeBy: sum
+		sourceColumn: mix_temp_target_c
+
+	partition dim_mix = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_mix.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"mix_id", type text}, {"mix_name", type text}, {"layer", type text}, {"binder_grade", type text}, {"binder_target_pct", type number}, {"binder_lower_pct", type number}, {"binder_upper_pct", type number}, {"air_voids_target_pct", type number}, {"air_voids_lower_pct", type number}, {"air_voids_upper_pct", type number}, {"passing_4_75_target_pct", type number}, {"passing_4_75_lower_pct", type number}, {"passing_4_75_upper_pct", type number}, {"passing_0_075_target_pct", type number}, {"passing_0_075_lower_pct", type number}, {"passing_0_075_upper_pct", type number}, {"max_aggregate_mm", type number}, {"mix_temp_target_c", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

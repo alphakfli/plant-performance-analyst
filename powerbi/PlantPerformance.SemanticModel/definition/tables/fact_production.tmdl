@@ -1,0 +1,186 @@
+table fact_production
+	lineageTag: debdbc93-a5e9-5a2f-895b-ffe5ab3b9b86
+
+	measure Tonnes = SUM(fact_production[tonnes_produced])
+		formatString: #,0
+		displayFolder: Production
+		lineageTag: d7626ea7-528e-50d2-afb7-7d78f87cf624
+
+	measure 'Run Hours' = SUM(fact_production[run_hours])
+		formatString: #,0.0
+		displayFolder: Production
+		lineageTag: 974b606d-0856-5608-bb31-8eb1b77b3cb0
+
+	measure 'Scheduled Hours' = SUM(fact_production[scheduled_hours])
+		formatString: #,0.0
+		displayFolder: Production
+		lineageTag: a8372b5c-bb6b-5bba-b5fd-2b8bea285328
+
+	measure 'Tonnes per Run Hour' = DIVIDE([Tonnes], [Run Hours])
+		formatString: #,0.0
+		displayFolder: Production
+		lineageTag: 13a6ebe7-76a0-5c05-890c-13c71a8a452b
+
+	measure 'Target TPH' = AVERAGE(dim_plant[target_tph])
+		formatString: #,0
+		displayFolder: Targets
+		lineageTag: c36f8a26-c3d5-5024-802e-32c6b6f9d2fb
+
+	measure 'TPH vs Target' = [Tonnes per Run Hour] - [Target TPH]
+		formatString: +#,0.0;-#,0.0;0
+		displayFolder: Targets
+		lineageTag: c3e93f07-dc3e-53d1-8df9-004f47f34220
+
+	measure 'Fuel m3' = SUM(fact_production[fuel_m3])
+		formatString: #,0
+		displayFolder: Energy
+		lineageTag: 4431851a-c98d-5b10-a81c-4a706f97afbf
+
+	measure 'Fuel per Tonne' = DIVIDE([Fuel m3], [Tonnes])
+		formatString: 0.00
+		displayFolder: Energy
+		lineageTag: 3cb96c00-21b2-5aec-a764-8f3a363d8d0a
+
+	measure 'Target Fuel per Tonne' = AVERAGE(dim_plant[target_fuel_m3_t])
+		formatString: 0.00
+		displayFolder: Targets
+		lineageTag: 16cd499a-e533-568a-959f-8920140b3f3e
+
+	measure 'Avg Moisture %' = DIVIDE(SUMX(fact_production, fact_production[aggregate_moisture_pct] * fact_production[tonnes_produced]), [Tonnes]) / 100
+		formatString: 0.0%
+		displayFolder: Energy
+		lineageTag: c69d741c-3cc9-591b-931d-4c8c36c00feb
+
+	measure 'Avg Mix Temp C' = AVERAGE(fact_production[mix_temp_c])
+		formatString: 0.0
+		displayFolder: Energy
+		lineageTag: be8c586e-c2f5-593b-a723-83223ad47cc8
+
+	measure 'Wet Days' = SUM(fact_production[wet_day])
+		formatString: #,0
+		displayFolder: Energy
+		lineageTag: 60633b0a-62ce-5a85-996d-74c2c6545470
+
+	measure 'Binder Giveaway t' = SUM(fact_production[binder_giveaway_t])
+		formatString: #,0
+		displayFolder: Quality
+		lineageTag: ff637552-fdb0-5836-b28c-211c0e72f09b
+
+	measure 'Binder Giveaway CAD' = SUMX(fact_production, fact_production[binder_giveaway_t] * fact_production[binder_price])
+		formatString: #,0
+		displayFolder: Quality
+		lineageTag: e06ed8c2-6d92-53ff-865d-3898ae0361c2
+
+	measure 'Binder Over Design %' = DIVIDE([Binder Giveaway t], [Tonnes])
+		formatString: 0.00%
+		displayFolder: Quality
+		lineageTag: a857c50d-fe27-55db-a896-cbe8721c197d
+
+	column plant_id
+		dataType: string
+		lineageTag: d1aa2062-0364-531c-a860-ec9775f32c47
+		summarizeBy: none
+		sourceColumn: plant_id
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d45f4e8b-ba91-50d9-9e5b-342b78e103c1
+		summarizeBy: none
+		sourceColumn: date
+
+	column scheduled_hours
+		dataType: double
+		lineageTag: 91cc3f43-47c6-58fc-bc24-6c7c65da936b
+		summarizeBy: sum
+		sourceColumn: scheduled_hours
+
+	column run_hours
+		dataType: double
+		lineageTag: 1f211470-5daa-5b47-afc3-01a6406303f4
+		summarizeBy: sum
+		sourceColumn: run_hours
+
+	column downtime_minutes
+		dataType: int64
+		lineageTag: 77f54352-bbfb-5ecb-a1cd-350c2a680f85
+		summarizeBy: sum
+		sourceColumn: downtime_minutes
+
+	column equipment_downtime_minutes
+		dataType: int64
+		lineageTag: d7523128-c599-55e5-a81a-072eb5f59e85
+		summarizeBy: sum
+		sourceColumn: equipment_downtime_minutes
+
+	column tonnes_produced
+		dataType: double
+		lineageTag: 036689c1-5efb-5c23-bd89-bc99bf2abbf2
+		summarizeBy: sum
+		sourceColumn: tonnes_produced
+
+	column binder_tonnes
+		dataType: double
+		lineageTag: 8ff989f0-567c-53b0-8b0d-1a04f1c53801
+		summarizeBy: sum
+		sourceColumn: binder_tonnes
+
+	column binder_design_t
+		dataType: double
+		lineageTag: b509110b-812d-5ae0-b848-1cd4315e42e1
+		summarizeBy: sum
+		sourceColumn: binder_design_t
+
+	column binder_giveaway_t
+		dataType: double
+		lineageTag: 5aade3a0-15e6-5d65-84eb-b1e8bf0a903e
+		summarizeBy: sum
+		sourceColumn: binder_giveaway_t
+
+	column binder_price
+		dataType: double
+		lineageTag: ad7c8703-9cbc-5614-9bd0-4dbc193f1dbb
+		summarizeBy: none
+		sourceColumn: binder_price
+
+	column fuel_m3
+		dataType: double
+		lineageTag: af7d3a5d-6d92-53a0-aebf-693738484031
+		summarizeBy: sum
+		sourceColumn: fuel_m3
+
+	column electricity_kwh
+		dataType: double
+		lineageTag: 4f2b55b5-1e50-519e-b7bc-f5fffdf42573
+		summarizeBy: sum
+		sourceColumn: electricity_kwh
+
+	column aggregate_moisture_pct
+		dataType: double
+		lineageTag: e507aa26-5c76-55b4-90fa-68780399fb78
+		summarizeBy: none
+		sourceColumn: aggregate_moisture_pct
+
+	column mix_temp_c
+		dataType: double
+		lineageTag: 51591101-db2a-5c6e-a311-31fe5881263b
+		summarizeBy: sum
+		sourceColumn: mix_temp_c
+
+	column wet_day
+		dataType: int64
+		lineageTag: 2865a1e6-d73a-51a0-ab50-5d7cd09e979d
+		summarizeBy: sum
+		sourceColumn: wet_day
+
+	partition fact_production = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fact_production.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"plant_id", type text}, {"date", type date}, {"scheduled_hours", type number}, {"run_hours", type number}, {"downtime_minutes", Int64.Type}, {"equipment_downtime_minutes", Int64.Type}, {"tonnes_produced", type number}, {"binder_tonnes", type number}, {"binder_design_t", type number}, {"binder_giveaway_t", type number}, {"binder_price", type number}, {"fuel_m3", type number}, {"electricity_kwh", type number}, {"aggregate_moisture_pct", type number}, {"mix_temp_c", type number}, {"wet_day", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

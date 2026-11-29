@@ -1,0 +1,56 @@
+table dim_equipment
+	lineageTag: 94a843e1-93ca-581a-bf3e-baf3c24927c5
+
+	column equipment_id
+		dataType: string
+		lineageTag: 107cb4a9-59e4-596d-9306-ffbcccd860b5
+		summarizeBy: none
+		sourceColumn: equipment_id
+
+	column plant_id
+		dataType: string
+		lineageTag: b5c19ce6-afa2-5784-b89a-8f66cd3c5829
+		summarizeBy: none
+		sourceColumn: plant_id
+
+	column plant_label
+		dataType: string
+		lineageTag: 7d2033e2-4c68-5ce7-8f5f-e2880cbe202f
+		summarizeBy: none
+		sourceColumn: plant_label
+
+	column equipment_name
+		dataType: string
+		lineageTag: 289d0013-634f-52e8-80b0-7701dcbc09d0
+		summarizeBy: none
+		sourceColumn: equipment_name
+
+	column equipment_label
+		dataType: string
+		lineageTag: 3f3ccfce-323f-5630-a00e-ee4749059738
+		summarizeBy: none
+		sourceColumn: equipment_label
+
+	column equipment_type
+		dataType: string
+		lineageTag: 8e847f7b-270d-576c-b3b1-269eb5f9fb4f
+		summarizeBy: none
+		sourceColumn: equipment_type
+
+	column criticality
+		dataType: string
+		lineageTag: af73c23f-a041-5a94-9994-49ac361d255e
+		summarizeBy: none
+		sourceColumn: criticality
+
+	partition dim_equipment = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_equipment.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"equipment_id", type text}, {"plant_id", type text}, {"plant_label", type text}, {"equipment_name", type text}, {"equipment_label", type text}, {"equipment_type", type text}, {"criticality", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

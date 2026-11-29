@@ -1,0 +1,4 @@
+mix_id,mix_name,layer,binder_grade,binder_target_pct,binder_lower_pct,binder_upper_pct,air_voids_target_pct,air_voids_lower_pct,air_voids_upper_pct,passing_4_75_target_pct,passing_4_75_lower_pct,passing_4_75_upper_pct,passing_0_075_target_pct,passing_0_075_lower_pct,passing_0_075_upper_pct,max_aggregate_mm,mix_temp_target_c
+MIX-S12,Surface course 12.5 mm,Surface,PG 58-28,5.3,5.0,5.6,4.0,3.0,5.0,58.0,53.0,63.0,4.5,3.5,5.5,12.5,155
+MIX-B19,Binder course 19 mm,Binder,PG 58-28,4.8,4.5,5.1,4.0,3.0,5.0,48.0,43.0,53.0,4.0,3.0,5.0,19.0,155
+MIX-B25,Base course 25 mm,Base,PG 52-34,4.4,4.1,4.7,4.0,3.0,5.0,40.0,35.0,45.0,3.5,2.5,4.5,25.0,155

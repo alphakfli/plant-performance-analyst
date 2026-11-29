@@ -1,0 +1,51 @@
+relationship fcb1637e-8010-5c9d-bd91-ac2aa753a2ac
+	fromColumn: fact_production.plant_id
+	toColumn: dim_plant.plant_id
+
+relationship baa05c77-b545-5ed2-ae4b-3c9400ce07d6
+	fromColumn: fact_production.date
+	toColumn: dim_date.date
+
+relationship 6e2d90dd-ec0f-50e3-8e27-8d0d97acb98e
+	fromColumn: fact_downtime.plant_id
+	toColumn: dim_plant.plant_id
+
+relationship a0475d59-a0da-5f80-b617-5725be2f3d6b
+	fromColumn: fact_downtime.date
+	toColumn: dim_date.date
+
+relationship 0282b91a-ad72-5a80-a7bc-7a8a47b64409
+	fromColumn: fact_downtime.equipment_id
+	toColumn: dim_equipment.equipment_id
+
+relationship cdae634d-72fc-585f-a554-a6291bdc50b0
+	fromColumn: fact_quality.plant_id
+	toColumn: dim_plant.plant_id
+
+relationship e9752bb2-b884-5340-a54a-62b18090ce12
+	fromColumn: fact_quality.date
+	toColumn: dim_date.date
+
+relationship facc8059-685a-5390-b36b-28fa9331662c
+	fromColumn: fact_quality.mix_id
+	toColumn: dim_mix.mix_id
+
+relationship 390e50ab-f32e-57fc-9dd5-e1a03197c366
+	fromColumn: fact_cost.plant_id
+	toColumn: dim_plant.plant_id
+
+relationship d127c4d6-7b10-5488-bdf2-3a119753a26a
+	fromColumn: fact_cost.month_start
+	toColumn: dim_date.date
+
+relationship 243eda5a-1658-50b4-9028-1496c4b1a04f
+	fromColumn: fact_loadout.plant_id
+	toColumn: dim_plant.plant_id
+
+relationship 2d388a13-2e1f-548d-b0a0-38d4c73cae00
+	fromColumn: fact_loadout.date
+	toColumn: dim_date.date
+
+relationship 95ff5f4e-c2eb-5baf-a688-ac1ef9ef208f
+	fromColumn: fact_loadout.mix_id
+	toColumn: dim_mix.mix_id

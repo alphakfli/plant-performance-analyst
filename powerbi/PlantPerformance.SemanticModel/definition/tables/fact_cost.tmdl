@@ -1,0 +1,54 @@
+table fact_cost
+	lineageTag: 8e998033-a8d1-5ef8-aeff-55edecf70ee7
+
+	measure 'Total Cost CAD' = SUM(fact_cost[amount_cad])
+		formatString: #,0
+		displayFolder: Cost
+		lineageTag: 6199e3c2-d4eb-5aab-af8b-253da86a29d0
+
+	measure 'Cost per Tonne' = DIVIDE([Total Cost CAD], [Tonnes])
+		formatString: 0.00
+		displayFolder: Cost
+		lineageTag: 5e215606-24b8-529e-99cf-ef0aa0019b35
+
+	measure 'Target Cost per Tonne' = AVERAGE(dim_plant[target_cost_t])
+		formatString: 0.00
+		displayFolder: Targets
+		lineageTag: aea11d89-3a66-5674-8e9e-3230e7d1fc17
+
+	column plant_id
+		dataType: string
+		lineageTag: 2a4f5304-45f8-5c18-bacf-3f549f84617b
+		summarizeBy: none
+		sourceColumn: plant_id
+
+	column month_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 334e4495-ddc2-5faa-aafc-f295955bc2d7
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column cost_category
+		dataType: string
+		lineageTag: b62ca708-f00b-51d9-a439-3f5b01947791
+		summarizeBy: none
+		sourceColumn: cost_category
+
+	column amount_cad
+		dataType: double
+		lineageTag: e1b02b6f-76ab-5496-8051-9133d19a7005
+		summarizeBy: sum
+		sourceColumn: amount_cad
+
+	partition fact_cost = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fact_cost.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"plant_id", type text}, {"month_start", type date}, {"cost_category", type text}, {"amount_cad", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
