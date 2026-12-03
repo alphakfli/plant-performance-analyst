@@ -108,3 +108,4 @@ table dim_plant
 				    Typed
 
 	annotation PBI_ResultType = Table
+

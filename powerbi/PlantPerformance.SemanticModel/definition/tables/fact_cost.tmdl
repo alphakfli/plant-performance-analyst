@@ -29,6 +29,8 @@ table fact_cost
 		summarizeBy: none
 		sourceColumn: month_start
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column cost_category
 		dataType: string
 		lineageTag: b62ca708-f00b-51d9-a439-3f5b01947791
@@ -52,3 +54,4 @@ table fact_cost
 				    Typed
 
 	annotation PBI_ResultType = Table
+

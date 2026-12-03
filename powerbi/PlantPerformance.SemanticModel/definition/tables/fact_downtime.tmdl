@@ -65,6 +65,8 @@ table fact_downtime
 		summarizeBy: none
 		sourceColumn: date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column equipment_id
 		dataType: string
 		lineageTag: af639396-2be0-5a82-925f-3852aa5bbb9e
@@ -124,3 +126,4 @@ table fact_downtime
 				    Typed
 
 	annotation PBI_ResultType = Table
+

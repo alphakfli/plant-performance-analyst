@@ -6,9 +6,11 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-	annotation PBI_QueryOrder = ["DataFolder", "dim_plant", "dim_date", "dim_equipment", "dim_mix", "fact_production", "fact_downtime", "fact_quality", "fact_cost", "fact_loadout"]
+annotation PBI_QueryOrder = ["DataFolder", "dim_plant", "dim_date", "dim_equipment", "dim_mix", "fact_production", "fact_downtime", "fact_quality", "fact_cost", "fact_loadout"]
 
-	annotation __PBI_TimeIntelligenceEnabled = 0
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
 
 ref table dim_plant
 ref table dim_date
@@ -19,3 +21,4 @@ ref table fact_downtime
 ref table fact_quality
 ref table fact_cost
 ref table fact_loadout
+

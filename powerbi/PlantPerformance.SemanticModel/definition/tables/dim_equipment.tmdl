@@ -54,3 +54,4 @@ table dim_equipment
 				    Typed
 
 	annotation PBI_ResultType = Table
+

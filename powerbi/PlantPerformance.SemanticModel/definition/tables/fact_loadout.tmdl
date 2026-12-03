@@ -50,6 +50,8 @@ table fact_loadout
 		summarizeBy: none
 		sourceColumn: date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column hauler_id
 		dataType: string
 		lineageTag: 145108c8-b53c-5a66-a07a-368f6b80726f
@@ -97,3 +99,4 @@ table fact_loadout
 				    Typed
 
 	annotation PBI_ResultType = Table
+

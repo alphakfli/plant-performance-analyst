@@ -55,6 +55,8 @@ table fact_quality
 		summarizeBy: none
 		sourceColumn: date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column mix_id
 		dataType: string
 		lineageTag: 16b8fec7-9eec-591a-be57-a16b7dcd5428
@@ -132,3 +134,4 @@ table fact_quality
 				    Typed
 
 	annotation PBI_ResultType = Table
+

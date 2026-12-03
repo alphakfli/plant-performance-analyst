@@ -1,0 +1,153 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "7d2a3afe685e35312649",
+  "position": {
+    "x": 10.638297872340425,
+    "y": 268.08510638297872,
+    "z": 1001,
+    "height": 452.12765957446811,
+    "width": 968.08510638297878,
+    "tabOrder": 1001
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_date"
+                    }
+                  },
+                  "Property": "date"
+                }
+              },
+              "queryRef": "dim_date.date",
+              "nativeQueryRef": "date",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_plant"
+                    }
+                  },
+                  "Property": "plant_label"
+                }
+              },
+              "queryRef": "dim_plant.plant_label",
+              "nativeQueryRef": "plant_label"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_production"
+                    }
+                  },
+                  "Property": "Avg Moisture %"
+                }
+              },
+              "queryRef": "fact_production.Avg Moisture %",
+              "nativeQueryRef": "Avg Moisture %",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_production"
+                    }
+                  },
+                  "Property": "Fuel per Tonne"
+                }
+              },
+              "queryRef": "fact_production.Fuel per Tonne",
+              "nativeQueryRef": "Fuel per Tonne"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "55b836c0eed56ad4d514",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_date"
+              }
+            },
+            "Property": "date"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "565d1c38f807cd689425",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_plant"
+              }
+            },
+            "Property": "plant_label"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "a36b708dd5a6144e3c6a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_production"
+              }
+            },
+            "Property": "Avg Moisture %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "c02acee24838b312c999",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_production"
+              }
+            },
+            "Property": "Fuel per Tonne"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

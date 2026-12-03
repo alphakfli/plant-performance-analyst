@@ -4,11 +4,13 @@ table dim_date
 
 	column date
 		dataType: dateTime
-		formatString: yyyy-mm-dd
 		isKey
+		formatString: yyyy-mm-dd
 		lineageTag: 460c8622-adf3-5f38-b5bc-37b4bbdd265f
 		summarizeBy: none
 		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column year
 		dataType: int64
@@ -24,10 +26,10 @@ table dim_date
 
 	column month_name
 		dataType: string
-		sortByColumn: month
 		lineageTag: 3f8a99c7-0a06-5196-be7f-47be0475a671
 		summarizeBy: none
 		sourceColumn: month_name
+		sortByColumn: month
 
 	column month_start
 		dataType: dateTime
@@ -35,6 +37,8 @@ table dim_date
 		lineageTag: 45f6aaf2-0790-5d5a-b05b-a20bef41fc81
 		summarizeBy: none
 		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column iso_week
 		dataType: int64
@@ -48,6 +52,8 @@ table dim_date
 		lineageTag: 54fcff7c-4bd7-5ee2-91f4-7f3524d6df0e
 		summarizeBy: none
 		sourceColumn: week_start
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column day_name
 		dataType: string
@@ -108,3 +114,4 @@ table dim_date
 				    Typed
 
 	annotation PBI_ResultType = Table
+

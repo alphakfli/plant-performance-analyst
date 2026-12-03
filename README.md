@@ -29,37 +29,45 @@ largest issues, evidence, $ estimate and recommended action.
 
 ## Screens
 
-**Overview**: scorecard per plant against targets, plant-vs-plant comparison, monthly trend
+The app is organized by the question each part answers. A navy bar at the top holds the data source and the plants
+and applies to every page; the sidebar groups the pages; every alert opens the page that explains it.
+
+**Home**: the season at a glance, tinted by status against target, then one card per area with its headline KPI, a
+trend chart, a green / amber / red status and the open alerts
 
 ![screen](docs/screenshots/overview.png)
 
-**Downtime**: Pareto by equipment and reason, weekly trend, MTBF / MTTR, repeat failures with repair cycles, root-cause notes, corrective action log
+**1 · Performance** (are the plants hitting their targets?): scorecard per plant, plant-vs-plant comparison, monthly trend
+
+**2 · Reliability** (what stops the plants, and is the fix holding?): Pareto by equipment and reason, weekly trend,
+MTBF / MTTR, repeat failures with repair cycles, root-cause notes
 
 ![screen](docs/screenshots/downtime.png)
 
-**Energy and cost**: gas per tonne vs moisture and mix temperature with fitted slopes, rain vs moisture, cost per tonne by category
+**3 · Energy & Cost** (what drives gas use and cost per tonne?): gas per tonne vs moisture and mix temperature with
+fitted slopes, rain vs moisture, cost per tonne by category
 
 ![screen](docs/screenshots/energy_and_cost.png)
 
-**Quality**: individuals control charts for binder, air voids and gradation against mix-design limits, Cpk, binder deviation by plant
+**4 · Quality & Service** (is the mix in spec, and are trucks loaded fast?): individuals control charts for binder, air
+voids and gradation against mix-design limits, Cpk, binder deviation by plant, truck wait by arrival hour
 
 ![screen](docs/screenshots/quality.png)
 
-**Load-out**: truck wait by arrival hour, arrivals per hour, lanes
-
 ![screen](docs/screenshots/loadout.png)
 
-**Findings**: top opportunities with $ per season, evidence and action; PDF and CSV download
+**5 · Findings & Actions** (where is the money, and who is acting on it?): top opportunities with $ per season, evidence
+and action, PDF and CSV download, corrective action log
 
 ![screen](docs/screenshots/findings.png)
 
-**Data check and Fix data**: plain-language validation, fix rows in a grid with dropdowns, download the corrected workbook
+**Settings & Data**: plain-language validation, fix rows in a grid with dropdowns, download the corrected workbook, exports
 
 ![screen](docs/screenshots/fix_data.png)
 
 ## Excel and Power BI
 
-- **Excel workbook** (Export tab, or `python scripts/make_reports.py`): a *KPI formulas* sheet that recalculates live
+- **Excel workbook** (Export page, or `python scripts/make_reports.py`): a *KPI formulas* sheet that recalculates live
   with SUMIFS, COUNTIFS, AVERAGEIFS, SUMPRODUCT and INDEX/MATCH target lookups, with conditional formatting against
   target; KPI summary, monthly KPIs, Pareto with chart, MTBF / MTTR, cost per tonne with chart, quality, truck waits,
   findings; and the data as Excel tables (`tblDaily`, `tblDowntime`, `tblQC`, `tblLoadouts`, ...) ready for pivot tables.
@@ -85,8 +93,8 @@ streamlit run app/streamlit_app.py
 pytest -q
 ```
 
-Use your own data by uploading one workbook with a sheet per table (download the sample workbook from the sidebar as a
-template) or one CSV per table.
+Use your own data by uploading one workbook with a sheet per table (**Upload** in the top bar also offers the sample
+workbook as a template) or one CSV per table.
 
 ## Data
 
